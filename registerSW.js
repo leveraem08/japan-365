@@ -1,0 +1,1 @@
+if('serviceWorker' in navigator) {window.addEventListener('load', () => {navigator.serviceWorker.register('/japan-365/sw.js', { scope: '/japan-365/' })})}

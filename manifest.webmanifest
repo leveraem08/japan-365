@@ -1,0 +1,26 @@
+{
+  "name": "Japan 365",
+  "short_name": "Japan 365",
+  "description": "A private photo for every day of a year.",
+  "id": "/japan-365/",
+  "start_url": "/japan-365/",
+  "scope": "/japan-365/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#060936",
+  "theme_color": "#f2f2f7",
+  "icons": [
+    {
+      "src": "/japan-365/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/japan-365/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
