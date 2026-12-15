@@ -5,8 +5,9 @@
 
 // Japan 365 home-screen widget and share-sheet action.
 // Share today's photo to this script, or run it as a small or medium widget.
+// Do not set widget.url. A website opens Safari, and that copy of Japan 365
+// has empty storage. A tap can open Scriptable only. Open the Home Screen icon.
 
-const APP_URL = "https://leveraem08.github.io/japan-365/"
 const MAX_SIDE = 800
 const PHOTO_NAME = "japan365-today.jpg"
 const META_NAME = "japan365-today.json"
@@ -164,9 +165,25 @@ async function readTodayPhoto() {
 
 function baseWidget() {
   const widget = new ListWidget()
-  widget.url = APP_URL
   widget.refreshAfterDate = nextMidnight()
   return widget
+}
+
+function openedFromWidgetTap() {
+  const params = args.queryParameters || {}
+  if (params.widget || params.from === "widget" || params.tap) return true
+  const parameter = args.widgetParameter
+  if (config.runsInApp && parameter != null && String(parameter) !== "") return true
+  // With no widget.url, a Home Screen tap runs the script in Scriptable.
+  return config.runsInApp === true && config.runsInWidget !== true && config.runsInActionExtension !== true
+}
+
+async function tellOpenHomeScreen() {
+  const alert = new Alert()
+  alert.title = "Japan 365"
+  alert.message = "Open Japan 365 from your Home Screen"
+  alert.addAction("OK")
+  await alert.present()
 }
 
 function reminderWidget() {
@@ -191,6 +208,12 @@ function reminderWidget() {
   title.font = Font.semiboldSystemFont(small ? 13 : 17)
   title.centerAlignText()
   title.minimumScaleFactor = 0.65
+  widget.addSpacer(4)
+  const hint = widget.addText("Then tap Update widget in Japan 365")
+  hint.textColor = new Color(CREAM, 0.82)
+  hint.font = Font.systemFont(small ? 10 : 12)
+  hint.centerAlignText()
+  hint.minimumScaleFactor = 0.55
   widget.addSpacer()
   return widget
 }
@@ -242,6 +265,12 @@ async function run() {
       }
       return
     }
+    if (openedFromWidgetTap()) {
+      await tellOpenHomeScreen()
+      return
+    }
+    Script.complete()
+    return
   }
   let photo = null
   try {
