@@ -1,7 +1,7 @@
 {
-  "name": "Japan 365",
-  "short_name": "Japan 365",
-  "description": "A private photo for every day of a year.",
+  "name": "365",
+  "short_name": "365",
+  "description": "A private photo for every day of the year.",
   "id": "/japan-365/",
   "start_url": "/japan-365/",
   "scope": "/japan-365/",

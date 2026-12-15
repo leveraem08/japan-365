@@ -180,8 +180,8 @@ function openedFromWidgetTap() {
 
 async function tellOpenHomeScreen() {
   const alert = new Alert()
-  alert.title = "Japan 365"
-  alert.message = "Open Japan 365 from your Home Screen"
+  alert.title = "365"
+  alert.message = "Open 365 from your Home Screen"
   alert.addAction("OK")
   await alert.present()
 }
@@ -192,7 +192,7 @@ function reminderWidget() {
   const small = family === "small" || family === "accessoryCircular" || family === "accessoryRectangular"
   widget.backgroundColor = new Color(NAVY)
   widget.setPadding(small ? 12 : 16, 12, 12, 12)
-  const mark = widget.addText("Japan 365")
+  const mark = widget.addText("365")
   mark.textColor = new Color(RED)
   mark.font = Font.boldSystemFont(small ? 11 : 13)
   mark.centerAlignText()
@@ -209,7 +209,7 @@ function reminderWidget() {
   title.centerAlignText()
   title.minimumScaleFactor = 0.65
   widget.addSpacer(4)
-  const hint = widget.addText("Then tap Update widget in Japan 365")
+  const hint = widget.addText("Then tap Update widget in 365")
   hint.textColor = new Color(CREAM, 0.82)
   hint.font = Font.systemFont(small ? 10 : 12)
   hint.centerAlignText()
@@ -247,7 +247,7 @@ async function showWidget(widget) {
 
 async function confirm(message) {
   const alert = new Alert()
-  alert.title = "Japan 365"
+  alert.title = "365"
   alert.message = message
   alert.addAction("OK")
   await alert.present()
